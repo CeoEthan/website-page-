@@ -26,6 +26,10 @@ nav{display:flex;flex-wrap:wrap;gap:6px;font-size:15px}
 nav a{color:#c9d4df;font-weight:500;padding:10px 12px;border-radius:8px;text-decoration:none}
 nav a:hover{color:#fff}
 nav a.on{background:rgba(45,212,191,.14);color:#5eead4;font-weight:600}
+nav a.navdemo{border:1px solid #2dd4bf;color:#5eead4;font-weight:600}
+nav a.navdemo:hover{background:rgba(45,212,191,.14);color:#fff}
+nav a.navbtn{background:#2dd4bf;color:#04201c;font-weight:700}
+nav a.navbtn:hover,nav a.navbtn.on{background:#5eead4;color:#04201c}
 .page{display:none}.page.on{display:block}
 section{padding-left:24px;padding-right:24px}
 .btn{display:inline-block;background:#2dd4bf;color:#04201c;font-weight:600;font-size:17px;padding:16px 24px;border-radius:12px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
@@ -85,10 +89,11 @@ footer{border-top:1px solid #13283c}
 <nav aria-label="Main">
 <a href="#home" data-p="home">Home</a>
 <a href="#how" data-p="how">How it works</a>
-<a href="#about" data-p="about">About</a>
-<a href="#faq" data-p="faq">FAQ</a>
 <a href="#pricing" data-p="pricing">Pricing</a>
-<a href="#contact" data-p="contact">Contact</a>
+<a href="#faq" data-p="faq">FAQ</a>
+<a href="#about" data-p="about">About</a>
+<a href="#" class="navdemo demo-call" role="button">Try the demo call</a>
+<a href="#contact" data-p="contact" class="navbtn">Book a call</a>
 </nav>
 </header>
 
