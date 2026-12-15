@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talk to Ryan | NewWave</title>
+<meta name="description" content="Try NewWave’s AI receptionist. Call the demo shop and hear how Ryan takes down the job.">
+<style>
+:root{--bg:#0b1b2e;--card:#12283f;--line:#1f3b57;--text:#e8f1f5;--mute:#9db2bf;--teal:#2fd0c0;--ink:#062029;box-sizing:border-box}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--teal)}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:5;background:rgba(11,27,46,.96);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding-top:12px;padding-bottom:12px}
+.logo{font-weight:800;font-size:1.25rem;color:var(--text);text-decoration:none;margin-right:auto}
+.logo span{color:var(--teal)}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+nav a{color:var(--mute);text-decoration:none;font-size:.95rem}
+nav a:hover{color:var(--text)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+h1{font-size:clamp(2.3rem,7vw,3.8rem);line-height:1.05;margin:.2em 0 .4em;letter-spacing:-.02em}
+h2{font-size:clamp(1.6rem,4.5vw,2.2rem);line-height:1.15;margin:0 0 .6em}
+h3{margin:0 0 .3em;font-size:1.1rem}
+p{margin:0 0 1em;max-width:68ch}
+.mute{color:var(--mute)}
+.btn{display:inline-block;background:var(--teal);color:var(--ink);font-weight:700;padding:13px 22px;border-radius:8px;text-decoration:none;margin:4px 8px 4px 0}
+.btn.alt{background:transparent;color:var(--text);border:1px solid var(--teal)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+.card.best{border-color:var(--teal)}
+.price{font-size:1.9rem;font-weight:800;margin:.2em 0}
+.price small{font-size:1rem;font-weight:400;color:var(--mute)}
+ul{padding-left:1.2em;margin:.5em 0}
+li{margin:.3em 0}
+.hero{padding-top:48px}
+.call{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;max-width:560px;margin-top:28px}
+.call b{color:var(--teal)}
+.mail{background:var(--bg);border:1px dashed var(--line);border-radius:8px;padding:12px 14px;margin:10px 0;font-size:.95rem}
+.stat{font-size:2.2rem;font-weight:800;color:var(--teal);line-height:1.1}
+.src{font-size:.85rem}
+.calc label{display:block;margin:14px 0 4px;font-weight:600}
+.calc .row{display:flex;gap:12px;align-items:center}
+.calc input[type=range]{flex:1;accent-color:var(--teal)}
+.calc input[type=number]{width:96px;padding:8px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit}
+.big{font-size:2.4rem;font-weight:800;color:var(--teal)}
+blockquote{margin:0;font-style:italic}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:.7em 0 0}
+.tags span{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:4px 12px;margin:4px 6px 4px 0;font-size:.9rem;color:var(--mute)}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mute);font-size:.9rem}
+.legal h2{margin-top:1.6em;font-size:1.35rem}
+
+.steps{list-style:none;padding:0;display:grid;gap:14px;margin:20px 0}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.steps h3{margin:0 0 .2em}
+.demo{background:var(--card);border:1px solid var(--teal);border-radius:12px;padding:22px;margin:24px 0;text-align:center}
+.try span{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:4px 12px;margin:4px 4px 4px 0;font-size:.95rem}
+</style>
+<script src="https://unpkg.com/@vapi-ai/client-sdk-react/dist/embed/widget.umd.js" async></script>
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="index.html">New<span>Wave</span></a>
+<nav aria-label="Main"><a href="index.html#how">How it works</a><a href="index.html#pricing">Pricing</a><a href="index.html#contact">Contact</a></nav>
+</div></header>
+<main class="legal"><div class="wrap" style="padding-top:40px;padding-bottom:40px">
+<h1 style="font-size:clamp(2rem,6vw,3rem)">Talk to Ryan</h1>
+<p>Ryan is NewWave’s AI receptionist. Call our demo shop, NewWave Auto, and hear how he answers, asks questions and takes down the job. It takes about two minutes.</p>
+
+<ol class="steps">
+<li><h3>1. Start the call</h3>Press the button below and allow your microphone when your browser asks.</li>
+<li><h3>2. Be a customer</h3><div class="try mute">Try one of these:<br><span>“My brakes are grinding.”</span><span>“How much for brake pads?”</span><span>“Can I come in Thursday morning?”</span></div></li>
+<li><h3>3. End the call</h3>Press End call when you’re done.</li>
+<li><h3>4. See what the owner gets</h3>Right after a real call, the shop owner receives an email with the details. <a href="owner-email.html">See what the owner receives</a>.</li>
+</ol>
+
+<div class="demo">
+<h2 style="margin-top:0">Call the demo shop</h2>
+<vapi-widget
+  public-key="PASTE_YOUR_VAPI_PUBLIC_KEY_HERE"
+  assistant-id="9ce975ce-c8bd-4b53-b065-a9767edd5b08"
+  mode="voice"
+  theme="dark"
+  size="full"
+  base-color="#12283f"
+  accent-color="#2fd0c0"
+  button-base-color="#2fd0c0"
+  button-accent-color="#062029"
+  main-label="Talk to Ryan"
+  start-button-text="Start call with Ryan"
+  end-button-text="End call"
+></vapi-widget>
+<noscript><p>The demo call needs JavaScript. You can also <a href="index.html#contact">book a free call</a> with Ethan.</p></noscript>
+</div>
+
+<p class="mute">This is a demo line with made-up shop details. Demo calls may be recorded. See the <a href="privacy.html">privacy policy</a>. If the call button doesn’t load, <a href="https://calendly.com/ethannkeizs/30min">book a free 15-minute call</a> and Ethan will show you Ryan live.</p>
+<a class="btn" href="index.html#pricing">See plans and pricing</a>
+<a class="btn alt" href="index.html#contact">Book a free call</a>
+</div></main>
+<footer><div class="wrap">© 2026 NewWave. Canadian-owned, based in Peterborough, Ontario. <a href="index.html">Home</a> · <a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms of service</a></div></footer>
+</body>
+</html>
