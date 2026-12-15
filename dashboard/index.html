@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NewWave dashboard | Ridgeview Home and Auto (demo)</title>
+<meta name="description" content="A demo of the NewWave client dashboard: every call your AI receptionist answers, with summaries, urgent flags, bookings and settings.">
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light;--bg:#f4f7fa;--card:#fff;--ink:#1f2933;--muted:#607186;--line:#dde3ea;--navy:#0b2545;--navy2:#162f4e;--teal:#13a89e;--tealbg:#e6f6f4;--red:#d64545;--redbg:#fdecec;--amber:#b7791f;--amberbg:#fdf3dc;--green:#1e8a5a;--greenbg:#e3f5ec}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.demo{background:#fbe08a;color:#3d3000;text-align:center;font-size:13px;padding:6px 12px;font-weight:600}
+header{background:var(--navy);color:#fff;border-bottom:4px solid var(--teal)}
+.top{max-width:1100px;margin:0 auto;padding:14px 16px 0;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top svg{width:36px;height:36px;flex:none}
+.brand{font-weight:800;font-size:20px;letter-spacing:-.3px}.brand span{color:var(--teal)}
+.biz{margin-left:auto;text-align:right;font-size:13px;color:#a9b8c9;line-height:1.3}
+.biz b{display:block;color:#fff;font-size:14px}
+.live{display:inline-flex;align-items:center;gap:6px;color:#9be7df}
+.live i{width:8px;height:8px;border-radius:50%;background:#2ee6c8;box-shadow:0 0 0 3px rgba(46,230,200,.25)}
+nav{max-width:1100px;margin:0 auto;padding:10px 8px 0;display:flex;gap:2px;overflow-x:auto}
+nav a{color:#c9d5e2;text-decoration:none;padding:10px 14px;border-radius:8px 8px 0 0;font-weight:600;white-space:nowrap;min-height:44px;display:flex;align-items:center}
+nav a[aria-current=page]{background:var(--bg);color:var(--navy)}
+nav a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+</style>
+<div class="demo">Demo dashboard with sample calls. Your real dashboard shows your own calls.</div>
+<header>
+<div class="top">
+<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#13a89e"/><path d="M9 16c3-4 6-4 8 0s5 4 8 0 5-3 6 0" stroke="#9bdad5" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M9 23c3-4 6-4 8 0s5 4 8 0 5-3 6 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="29" cy="30" r="2.3" fill="#fbe08a"/></svg>
+<div class="brand">New<span>Wave</span></div>
+<div class="biz"><b>Ridgeview Home and Auto</b><span class="live"><i></i>Ryan is answering calls</span></div>
+</div>
+<nav aria-label="Dashboard">
+<a href="#overview" data-v="overview">Overview</a>
+<a href="#calls" data-v="calls">Calls</a>
+<a href="#bookings" data-v="bookings">Bookings</a>
+<a href="#settings" data-v="settings">Settings</a>
+<a href="#plan" data-v="plan">Plan</a>
+</nav>
+</header>
+
+<style>
+main{max-width:1100px;margin:0 auto;padding:18px 16px 40px}
+h1{font-size:26px;line-height:1.15;color:var(--navy);margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+h2{font-size:16px;color:var(--navy);margin:0 0 12px}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}
+@media(min-width:760px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.kpi b{display:block;font-size:30px;line-height:1.1;color:var(--navy)}
+.kpi span{font-size:13px;color:var(--muted)}
+.kpi.hi{background:var(--navy);border-color:var(--navy)}.kpi.hi b{color:#fff}.kpi.hi span{color:#a9b8c9}
+.two{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.two{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:44px minmax(0,1fr) 28px;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.bar div{height:22px;background:#eef2f6;border-radius:6px;overflow:hidden;display:flex}
+.bar div i{display:block;height:100%;background:var(--teal)}
+.bar div i.a{background:var(--navy2)}
+.bar b{color:var(--ink);text-align:right}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-top:10px;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.saved{margin-top:14px;background:var(--tealbg);border-radius:10px;padding:12px 14px;font-size:14px}
+.saved b{color:var(--navy)}
+</style>
+<main id="app">
+<section id="v-overview" hidden>
+<h1 id="greet">Good morning, Mike</h1>
+<p class="sub">Here's what Ryan handled for you in the last 7 days.</p>
+<div class="kpis" id="kpis"></div>
+<div class="two">
+<div class="card"><h2>Calls answered, last 7 days</h2><div class="bars" id="bars"></div>
+<div class="legend"><span><i style="background:var(--teal)"></i>During business hours</span><span><i style="background:var(--navy2)"></i>After hours and weekends</span></div>
+<div class="saved" id="savedNote"></div></div>
+<div class="card"><h2>Needs your attention</h2><div id="attn"></div></div>
+</div>
+</section>
+
+<style>
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.filters button{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.search{width:100%;min-height:44px;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-bottom:10px;background:var(--card)}
+.list{display:grid;gap:8px}
+.call{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}
+.call:hover{border-color:var(--teal)}
+.call .n{font-weight:700;color:var(--navy)}
+.call .t{font-size:13px;color:var(--muted);text-align:right;white-space:nowrap}
+.call .s{grid-column:1/-1;font-size:14px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tags{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:10px;background:#eef2f6;color:var(--muted)}
+.tag.u{background:var(--redbg);color:var(--red)}.tag.b{background:var(--greenbg);color:var(--green)}.tag.c{background:var(--amberbg);color:var(--amber)}.tag.ah{background:#e7ecf4;color:var(--navy2)}
+.empty{color:var(--muted);padding:14px}
+</style>
+<section id="v-calls" hidden>
+<h1>Calls</h1>
+<p class="sub">Every call Ryan answered, newest first. Tap a call for the full summary and transcript.</p>
+<input class="search" id="q" type="search" placeholder="Search name, phone or job" aria-label="Search calls">
+<div class="filters" role="group" aria-label="Filter calls">
+<button type="button" data-f="all" aria-pressed="true">All</button>
+<button type="button" data-f="urgent" aria-pressed="false">Urgent</button>
+<button type="button" data-f="booked" aria-pressed="false">Booked</button>
+<button type="button" data-f="callback" aria-pressed="false">Needs callback</button>
+<button type="button" data-f="after" aria-pressed="false">After hours</button>
+</div>
+<div class="list" id="callList"></div>
+</section>
+
+<style>
+.book{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.when{background:var(--tealbg);border-radius:10px;text-align:center;padding:8px 4px;color:var(--navy);line-height:1.2}
+.when b{display:block;font-size:20px}.when span{font-size:12px;font-weight:600}
+.book .n{font-weight:700;color:var(--navy)}.book .d{font-size:14px;color:var(--muted)}
+.cal{margin-top:16px;font-size:14px;color:var(--muted)}
+</style>
+<section id="v-bookings" hidden>
+<h1>Bookings</h1>
+<p class="sub">Appointments Ryan booked into your Google Calendar.</p>
+<div class="list" id="bookList"></div>
+<p class="cal">Change or cancel a booking in your Google Calendar. Ryan only offers times that are free there.</p>
+</section>
+
+<style>
+.form{display:grid;gap:14px}
+label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:4px}
+.form input,.form textarea,.form select{width:100%;min-height:44px;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:#f7fafc}
+.form textarea{min-height:90px;resize:vertical}
+.tog{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.tog span{font-size:15px}.tog small{display:block;color:var(--muted);font-size:13px}
+.sw{position:relative;width:52px;height:30px;flex:none}
+.sw input{opacity:0;width:100%;height:100%;margin:0;cursor:pointer;position:absolute;inset:0;z-index:1}
+.sw i{position:absolute;inset:0;background:#c8d1db;border-radius:15px;transition:.2s}
+.sw i::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;background:#fff;border-radius:50%;transition:.2s}
+.sw input:checked+i{background:var(--teal)}.sw input:checked+i::after{left:25px}
+.sw input:focus-visible+i{outline:3px solid var(--teal);outline-offset:2px}
+.save{min-height:48px;border:0;border-radius:10px;background:var(--teal);color:#fff;font-weight:700;font-size:16px;cursor:pointer}
+#saveMsg{color:var(--green);font-weight:600;min-height:1.4em;margin:0}
+</style>
+<section id="v-settings" hidden>
+<h1>Settings</h1>
+<p class="sub">Tell Ryan about changes. Updates go to the NewWave team and are live within one business day.</p>
+<div class="two">
+<form class="card form" id="setForm">
+<div><label for="sHours">Business hours</label><textarea id="sHours"></textarea></div>
+<div><label for="sServices">Services you offer</label><textarea id="sServices"></textarea></div>
+<div><label for="sArea">Service area</label><input id="sArea"></div>
+<div><label for="sEmail">Send leads to</label><input id="sEmail" type="email"></div>
+<div><label for="sNote">Anything else Ryan should know</label><textarea id="sNote" placeholder="e.g. Closed Dec 24 to 26. No new furnace installs until January."></textarea></div>
+<button class="save" type="submit">Send update to NewWave</button>
+<p id="saveMsg" role="status"></p>
+</form>
+<div class="card">
+<h2>How Ryan handles calls</h2>
+<div class="tog"><span>Book appointments<small>Into your Google Calendar</small></span><label class="sw"><input type="checkbox" id="t1" checked aria-label="Book appointments"><i></i></label></div>
+<div class="tog"><span>Answer after hours<small>Nights, weekends and holidays</small></span><label class="sw"><input type="checkbox" id="t2" checked aria-label="Answer after hours"><i></i></label></div>
+<div class="tog"><span>Email callers a confirmation<small>Only if they ask for one</small></span><label class="sw"><input type="checkbox" id="t3" checked aria-label="Email callers a confirmation"><i></i></label></div>
+<div class="tog"><span>Text me urgent calls<small>Text alerts add-on</small></span><label class="sw"><input type="checkbox" id="t4" aria-label="Text me urgent calls"><i></i></label></div>
+<div class="tog"><span>Give prices on the phone<small>Otherwise Ryan says you'll quote</small></span><label class="sw"><input type="checkbox" id="t5" aria-label="Give prices on the phone"><i></i></label></div>
+</div>
+</div>
+</section>
+
+<style>
+.meter{height:14px;background:#eef2f6;border-radius:7px;overflow:hidden;margin:8px 0 6px}
+.meter i{display:block;height:100%;background:var(--teal);border-radius:7px}
+.rows{display:grid;gap:0}
+.rows div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.rows div span{color:var(--muted)}.rows div b{text-align:right}
+</style>
+<section id="v-plan" hidden>
+<h1>Plan and usage</h1>
+<p class="sub">Your plan, this month's calls and billing.</p>
+<div class="two">
+<div class="card"><h2>Calls this billing month</h2><div id="usage"></div></div>
+<div class="card"><h2>Your plan</h2><div class="rows">
+<div><span>Plan</span><b>Growth</b></div>
+<div><span>Monthly</span><b>$399 CAD + tax</b></div>
+<div><span>Included calls</span><b>About 200 a month</b></div>
+<div><span>Extra calls</span><b>$2 each</b></div>
+<div><span>Family and friend numbers</span><b>4 of 10 saved</b></div>
+<div><span>Next payment</span><b id="nextPay"></b></div>
+<div><span>Support</span><b>keizs.newwave@gmail.com</b></div>
+</div></div>
+</div>
+</section>
+</main>
+
+<style>
+dialog{border:0;border-radius:16px;padding:0;width:min(640px,calc(100% - 24px));max-height:calc(100% - 40px);box-shadow:0 20px 60px rgba(11,37,69,.35)}
+dialog::backdrop{background:rgba(11,37,69,.55)}
+.dh{background:var(--navy);color:#fff;padding:16px 18px;display:flex;gap:12px;align-items:flex-start}
+.dh h3{margin:0;font-size:19px}.dh p{margin:2px 0 0;color:#a9b8c9;font-size:13px}
+.x{margin-left:auto;background:none;border:0;color:#fff;font-size:26px;line-height:1;cursor:pointer;min-width:44px;min-height:44px}
+.db{padding:16px 18px;display:grid;gap:14px}
+.sum{background:var(--tealbg);border-radius:10px;padding:12px 14px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;font-size:14px}
+.facts span{display:block;color:var(--muted);font-size:12px;font-weight:700}
+.rec{display:flex;align-items:center;gap:10px;background:#f4f7fa;border-radius:10px;padding:10px 12px;font-size:13px;color:var(--muted)}
+.rec svg{flex:none}
+.wave{flex:1;height:26px;display:flex;align-items:center;gap:2px}
+.wave i{flex:1;background:#b9c6d4;border-radius:2px}
+.tx{display:grid;gap:8px;font-size:14px}
+.tx p{margin:0;padding:8px 12px;border-radius:12px;max-width:88%}
+.tx .r{background:#eef2f6}.tx .c{background:var(--navy);color:#fff;justify-self:end}
+.tx p b{display:block;font-size:11px;opacity:.7}
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.acts a,.acts button{min-height:46px;display:flex;align-items:center;justify-content:center;border-radius:10px;font-weight:700;text-decoration:none;border:1px solid var(--line);background:#fff;color:var(--navy);cursor:pointer}
+.acts a.p{background:var(--teal);border-color:var(--teal);color:#fff}
+</style>
+<dialog id="dlg" aria-labelledby="dName">
+<div class="dh"><div><h3 id="dName"></h3><p id="dMeta"></p></div><button class="x" type="button" id="dClose" aria-label="Close">&times;</button></div>
+<div class="db" id="dBody"></div>
+</dialog>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const now=new Date();
+const at=(daysAgo,h,m)=>{const d=new Date(now);d.setDate(d.getDate()-daysAgo);d.setHours(h,m,0,0);return d};
+const ahead=(days,h,m)=>{const d=new Date(now);d.setDate(d.getDate()+days);d.setHours(h,m,0,0);return d};
+// Sample calls (fictional)
+const calls=[
+{n:'Sarah Mitchell',p:'705-555-0142',job:'Auto',when:at(0,7,12),dur:'3:41',urgent:true,out:'booked',bk:ahead(0,10,0),car:'2016 Honda Civic',addr:'Lakefield',email:true,
+ s:'Car won’t start this morning, clicking sound when turning the key. Needs it for work today. Booked a battery and starter check at 10.',
+ tx:[['c','Hi, my car won’t start. It just clicks when I turn the key.'],['r','Ah, that’s no fun. Is the car somewhere safe right now?'],['c','Yeah, it’s in my driveway in Lakefield.'],['r','Okay, good. Is this urgent, or is a normal callback okay?'],['c','Pretty urgent, I need it for work.'],['r','Got it. I’ve got 10 this morning free. Want me to book that?'],['c','Yes please.'],['r','You’re all set for today at 10. I’m sending this to Mike’s team right now.']]},
+{n:'Dave Thompson',p:'705-555-0187',job:'Plumbing',when:at(0,1,48),dur:'4:05',urgent:true,out:'callback',addr:'Monaghan Rd, Peterborough',after:true,
+ s:'Water leaking from under the kitchen sink, slow but steady. Shut off the valve under the sink. Wants a plumber first thing.',
+ tx:[['c','Sorry to call so late. Water’s leaking under my kitchen sink.'],['r','No problem at all, that’s what I’m here for. Is water still running?'],['c','It was, but I turned the little valve under the sink.'],['r','Good move. I’ll mark this urgent so the team calls you first thing.']]},
+{n:'Priya Shah',p:'705-555-0119',job:'Heating',when:at(1,18,22),dur:'2:58',urgent:false,out:'booked',bk:ahead(2,13,0),addr:'Bridgenorth',email:true,after:true,
+ s:'Furnace making a rattling noise when it starts. Heat still working. Booked a furnace check.'},
+{n:'Mark Allen',p:'705-555-0163',job:'Auto',when:at(1,11,5),dur:'2:12',urgent:false,out:'booked',bk:ahead(1,9,0),car:'2019 Ford F-150',addr:'Peterborough',
+ s:'Due for an oil change and wants the brakes looked at, slight squeal. Booked for tomorrow morning.'},
+{n:'Jen Kowalski',p:'705-555-0128',job:'Electrical',when:at(2,20,40),dur:'3:20',urgent:true,out:'callback',addr:'Millbrook',after:true,
+ s:'Breaker for the kitchen keeps tripping, burning smell earlier but none now. Told to keep it off and call 911 if smoke. Urgent callback.'},
+{n:'Tom Riley',p:'705-555-0175',job:'Heating',when:at(2,9,30),dur:'1:54',urgent:false,out:'info',addr:'Peterborough',
+ s:'Asked if Ridgeview does furnace tune-ups and how far ahead to book. Will call back to book after checking his schedule.'},
+{n:'Angela Brooks',p:'705-555-0151',job:'Plumbing',when:at(3,15,16),dur:'2:44',urgent:false,out:'booked',bk:ahead(3,11,0),addr:'Norwood',email:true,
+ s:'Toilet keeps running. Booked a visit Thursday at 11.'},
+{n:'Kevin O’Neil',p:'705-555-0190',job:'Auto',when:at(4,8,2),dur:'3:10',urgent:true,out:'callback',car:'2014 Toyota RAV4',addr:'Hwy 7 near Havelock',
+ s:'Stranded with a flat and no spare. Needs a tow to the shop. Urgent, sent to the on-call tech.'},
+{n:'Lisa Chen',p:'705-555-0134',job:'Auto',when:at(5,13,25),dur:'2:30',urgent:false,out:'booked',bk:ahead(5,14,0),car:'2018 Mazda CX-5',addr:'Peterborough',
+ s:'Check engine light came on yesterday, car drives fine. Booked a diagnostic.'},
+{n:'Rob Martin',p:'705-555-0112',job:'Electrical',when:at(5,10,10),dur:'1:40',urgent:false,out:'callback',addr:'Omemee',
+ s:'Wants a quote to add two outdoor outlets. Prefers a callback after 4 pm.'},
+{n:'Emily Ward',p:'705-555-0158',job:'Heating',when:at(6,22,15),dur:'3:52',urgent:true,out:'callback',addr:'Lakefield',after:true,
+ s:'No heat, house is at 15°C, baby at home. Has a space heater for now. Urgent, on-call tech notified.'},
+{n:'Chris Dube',p:'705-555-0181',job:'Auto',when:at(6,16,45),dur:'2:05',urgent:false,out:'booked',bk:ahead(6,9,30),car:'2020 Chevy Equinox',addr:'Peterborough',
+ s:'Winter tire changeover, tires already on rims. Booked Saturday morning.'}
+];
+// fill a few counts so the week looks busy
+const extraByDay=[4,6,5,7,3,6,4];
+const day=d=>d.toLocaleDateString('en-CA',{weekday:'short'});
+const time=d=>d.toLocaleTimeString('en-CA',{hour:'numeric',minute:'2-digit'});
+const ago=d=>{const days=Math.round((new Date(now.getFullYear(),now.getMonth(),now.getDate())-new Date(d.getFullYear(),d.getMonth(),d.getDate()))/864e5);return days===0?'Today '+time(d):days===1?'Yesterday '+time(d):d.toLocaleDateString('en-CA',{weekday:'short',month:'short',day:'numeric'})+' '+time(d)};
+const isAfter=c=>c.after||c.when.getHours()<8||c.when.getHours()>=18||c.when.getDay()===0;
+const label={booked:['b','Booked'],callback:['c','Needs callback'],info:['','Question answered']};
+const tags=c=>(c.urgent?'<span class="tag u">Urgent</span>':'')+`<span class="tag ${label[c.out][0]}">${label[c.out][1]}</span>`+(isAfter(c)?'<span class="tag ah">After hours</span>':'')+`<span class="tag">${esc(c.job)}</span>`;
+
+// Overview
+const h=now.getHours();$('greet').textContent=(h<12?'Good morning':h<18?'Good afternoon':'Good evening')+', Mike';
+const week=[];for(let i=6;i>=0;i--){const d=at(i,12,0);const mine=calls.filter(c=>c.when.toDateString()===d.toDateString());const ah=mine.filter(isAfter).length;week.push({d,biz:extraByDay[6-i]+mine.length-ah,ah:ah+(i%3===0?1:0)})}
+const total=week.reduce((a,w)=>a+w.biz+w.ah,0),afterT=week.reduce((a,w)=>a+w.ah,0);
+const urgentN=calls.filter(c=>c.urgent).length,bookedN=calls.filter(c=>c.out==='booked').length;
+$('kpis').innerHTML=[[total,'Calls answered',1],[0,'Missed calls'],[bookedN,'Appointments booked'],[afterT,'After-hours calls caught']].map(([v,l,hi])=>`<div class="kpi${hi?' hi':''}"><b>${v}</b><span>${l}</span></div>`).join('');
+const max=Math.max(...week.map(w=>w.biz+w.ah));
+$('bars').innerHTML=week.map(w=>`<div class="bar"><span>${day(w.d)}</span><div><i style="width:${w.biz/max*100}%"></i><i class="a" style="width:${w.ah/max*100}%"></i></div><b>${w.biz+w.ah}</b></div>`).join('');
+$('savedNote').innerHTML=`<b>${afterT} calls came in after hours or on weekends.</b> Without Ryan, those would have gone to voicemail.`;
+const attn=calls.filter(c=>c.out==='callback').slice(0,4);
+$('attn').innerHTML=`<div class="list">${attn.map(c=>`<button class="call" type="button" data-i="${calls.indexOf(c)}"><span class="n">${esc(c.n)}</span><span class="t">${esc(ago(c.when))}</span><span class="s">${esc(c.s)}</span><span class="tags">${tags(c)}</span></button>`).join('')}</div>`;
+
+// Calls
+let filt='all';
+function drawCalls(){
+ const q=$('q').value.trim().toLowerCase();
+ const list=calls.filter(c=>(filt==='all'||(filt==='urgent'&&c.urgent)||(filt==='booked'&&c.out==='booked')||(filt==='callback'&&c.out==='callback')||(filt==='after'&&isAfter(c)))&&(!q||(c.n+' '+c.p+' '+c.s+' '+c.job).toLowerCase().includes(q)));
+ $('callList').innerHTML=list.length?list.map(c=>`<button class="call" type="button" data-i="${calls.indexOf(c)}"><span class="n">${esc(c.n)}</span><span class="t">${esc(ago(c.when))}</span><span class="s">${esc(c.s)}</span><span class="tags">${tags(c)}</span></button>`).join(''):'<p class="empty">No calls match.</p>';
+}
+document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{filt=b.dataset.f;document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawCalls()});
+$('q').oninput=drawCalls;drawCalls();
+
+// Bookings
+const bks=calls.filter(c=>c.bk).sort((a,b)=>a.bk-b.bk);
+$('bookList').innerHTML=bks.map(c=>`<button class="book" type="button" data-i="${calls.indexOf(c)}" style="text-align:left;cursor:pointer;font:inherit;color:inherit"><div class="when"><span>${esc(c.bk.toLocaleDateString('en-CA',{weekday:'short'}))}</span><b>${c.bk.getDate()}</b><span>${esc(time(c.bk))}</span></div><div><div class="n">${esc(c.n)}</div><div class="d">${esc(c.job)}${c.car?' · '+esc(c.car):''} · ${esc(c.addr)}</div><div class="d">${esc(c.s)}</div></div></button>`).join('');
+
+// Plan
+const used=total+41;
+$('usage').innerHTML=`<div style="font-size:30px;font-weight:800;color:var(--navy)">${used} <span style="font-size:15px;color:var(--muted);font-weight:600">of about 200 calls</span></div><div class="meter"><i style="width:${Math.min(100,used/2)}%"></i></div><p class="sub" style="margin:0">Calls from your saved family and friend numbers don't count.</p>`;
+const np=new Date(now.getFullYear(),now.getMonth()+1,1);$('nextPay').textContent=np.toLocaleDateString('en-CA',{month:'long',day:'numeric',year:'numeric'});
+
+// Settings
+const defaults={sHours:'Mon to Fri 8 am to 6 pm\nSat 9 am to 2 pm\nClosed Sunday. Emergencies 24/7.',sServices:'Auto repair and diagnostics, brakes, tires, batteries\nPlumbing: leaks, drains, water heaters\nFurnace and AC repair\nSmall electrical jobs',sArea:'Peterborough and about 40 km around it',sEmail:'mike@ridgeviewhomeauto.ca'};
+let saved={};try{saved=JSON.parse(localStorage.getItem('nw-demo-settings')||'{}')}catch(e){}
+for(const k in defaults)$(k).value=saved[k]??defaults[k];
+$('setForm').onsubmit=e=>{e.preventDefault();const o={};for(const k in defaults)o[k]=$(k).value;try{localStorage.setItem('nw-demo-settings',JSON.stringify(o))}catch(err){}
+ $('saveMsg').textContent='Demo: on your real dashboard this goes straight to NewWave and is live within one business day.';};
+
+// Call detail
+const dlg=$('dlg');
+function open(i){
+ const c=calls[i];
+ $('dName').textContent=c.n;$('dMeta').textContent=ago(c.when)+' · '+c.dur+' call';
+ const tx=c.tx||[['c',c.s.split('.')[0]+'.'],['r','Okay, gotcha. Is this urgent, or is a normal callback okay?'],['c',c.urgent?'Yeah, pretty urgent.':'A normal callback is fine.'],['r',c.out==='booked'?'You’re all set. I’m sending this to Mike’s team right now.':'Perfect, I’m sending this to Mike’s team right now.']];
+ const facts=[['Phone',c.p],['Area',c.addr],['Job',c.job],c.car?['Vehicle',c.car]:null,c.bk?['Booked',c.bk.toLocaleDateString('en-CA',{weekday:'long',month:'short',day:'numeric'})+' at '+time(c.bk)]:['Next step',c.out==='callback'?'Call back':'None needed'],['Confirmation email',c.email?'Sent to caller':'Not requested']].filter(Boolean);
+ let wave='';for(let k=0;k<48;k++)wave+=`<i style="height:${20+Math.round(70*Math.abs(Math.sin(k*1.7+i)))}%"></i>`;
+ $('dBody').innerHTML=`<div class="tags">${tags(c)}</div>
+<div class="sum"><b>Summary</b><br>${esc(c.s)}</div>
+<div class="facts">${facts.map(([a,b])=>`<div><span>${esc(a)}</span>${esc(b)}</div>`).join('')}</div>
+<div class="rec"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#c8d1db"/><path d="M11 9l9 5-9 5z" fill="#fff"/></svg><div class="wave">${wave}</div><span>${esc(c.dur)}</span></div>
+<p style="margin:-8px 0 0;font-size:12px;color:var(--muted)">Recording plays on your real dashboard.</p>
+<div><b style="color:var(--navy)">Transcript</b><div class="tx" style="margin-top:8px"><p class="r"><b>Ryan</b>Thanks for calling Ridgeview Home and Auto, this is Ryan. Just so you know, this call may be recorded. How can I help you today?</p>${tx.map(([w,t])=>`<p class="${w}"><b>${w==='r'?'Ryan':esc(c.n.split(' ')[0])}</b>${esc(t)}</p>`).join('')}</div></div>
+<div class="acts"><a class="p" href="tel:${esc(c.p.replace(/-/g,''))}">Call ${esc(c.p)}</a><button type="button" id="dDone">Mark as handled</button></div>`;
+ $('dDone').onclick=()=>{$('dDone').textContent='Handled';$('dDone').disabled=true};
+ if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');
+}
+$('dClose').onclick=()=>dlg.close?dlg.close():dlg.removeAttribute('open');
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)open(+b.dataset.i)});
+
+// Views
+const views=['overview','calls','bookings','settings','plan'];
+function show(){const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'overview';for(const x of views){$('v-'+x).hidden=x!==v}document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===v)&&a.setAttribute('aria-current','page'));window.scrollTo(0,0)}
+window.addEventListener('hashchange',show);show();
+}
+</script>
+</body>
+</html>
