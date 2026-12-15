@@ -364,10 +364,118 @@ footer{border-top:1px solid #13283c}
 <p style="margin:0;font-size:14px;color:#8ea0b2">Peterborough, Ontario · Serving all of Canada</p>
 </div>
 </div>
-<div id="book" style="flex:1 1 100%;min-width:0;background:#fff;border-radius:20px;overflow:hidden">
-<div class="calendly-inline-widget" data-url="https://calendly.com/ethannkeizs/30min?hide_gdpr_banner=1&amp;primary_color=0d9488" style="min-width:300px;height:720px"></div>
+<div id="book" style="flex:1 1 100%;min-width:0">
+<style>
+#nwcal{background:#0f2133;border:1px solid rgba(94,234,212,.32);border-radius:20px;padding:24px;color:#e6edf3}
+#nwcal .hd{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid #1f3a4f;margin-bottom:18px}
+#nwcal .hd h2{margin:0;font-size:22px;color:#fff}
+#nwcal .hd p{margin:2px 0 0;font-size:14px;color:#8ea0b2}
+#nwcal .lbl{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#5eead4;margin:0 0 10px}
+#nwcal .days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+#nwcal .day{flex:none;min-width:74px;background:#122b44;border:1px solid #2b3c4e;border-radius:12px;padding:10px 8px;color:#c9d4df;cursor:pointer;font-family:inherit;text-align:center}
+#nwcal .day b{display:block;font-size:20px;color:#fff;margin-top:2px}
+#nwcal .day small{display:block;font-size:12px;color:#8ea0b2}
+#nwcal .day:hover{border-color:#2dd4bf}
+#nwcal .day.on{background:#2dd4bf;border-color:#2dd4bf;color:#04201c}
+#nwcal .day.on b,#nwcal .day.on small{color:#04201c}
+#nwcal .times{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-top:18px}
+#nwcal .time{background:none;border:1px solid #2dd4bf;color:#5eead4;border-radius:10px;padding:11px 6px;font-weight:600;font-size:15px;cursor:pointer;font-family:inherit}
+#nwcal .time:hover,#nwcal .time.on{background:#2dd4bf;color:#04201c}
+#nwcal form{display:grid;gap:12px;margin-top:18px}
+#nwcal .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+#nwcal label{display:grid;gap:6px;font-size:14px;color:#c9d4df}
+#nwcal input,#nwcal textarea{background:#0b1a29;border:1px solid #2b3c4e;border-radius:10px;padding:12px;color:#fff;font-size:16px;font-family:inherit}
+#nwcal input:focus,#nwcal textarea:focus{outline:none;border-color:#2dd4bf}
+#nwcal .pick{background:#122b44;border-radius:12px;padding:12px 14px;font-size:15px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+#nwcal .link{background:none;border:0;color:#5eead4;font-weight:600;cursor:pointer;font-family:inherit;font-size:14px;padding:0}
+#nwcal .msg{font-size:15px;color:#c9d4df;margin:14px 0 0}
+#nwcal .err{color:#fca5a5}
+#nwcal .done{text-align:center;padding:24px 8px}
+#nwcal .done .tick{width:56px;height:56px;border-radius:50%;background:#2dd4bf;display:inline-flex;align-items:center;justify-content:center;margin-bottom:12px}
+#nwcal .hp{position:absolute;left:-9999px}
+</style>
+<div id="nwcal" aria-live="polite">
+<div class="hd">
+<svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#14b8a6"/><path d="M9 29c4.5 0 4.5-6 9-6s4.5 6 9 6 4.5-6 9-6 3 2.5 3 2.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><path d="M9 20.5c4.5 0 4.5-6 9-6s4.5 6 9 6 4.5-6 9-6 3 2.5 3 2.5" fill="none" stroke="#fff" stroke-opacity="0.55" stroke-width="3.4" stroke-linecap="round"/><circle cx="37" cy="35.5" r="2.4" fill="#fde68a"/></svg>
+<div><h2>Book a free call with New<span style="color:#5eead4">Wave</span></h2><p id="nwcalSub">Ethan calls you. About 30 minutes. No pressure.</p></div>
 </div>
-<script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+<div id="nwcalBody"><p class="msg">Loading open times...</p></div>
+</div>
+<script>
+(function(){
+  var BOOKING_URL = "PASTE_YOUR_GOOGLE_SCRIPT_URL_HERE";
+  var CALENDLY = "https://calendly.com/ethannkeizs/30min?hide_gdpr_banner=1";
+  var body = document.getElementById('nwcalBody');
+  var slots = [], byDay = {}, dayKeys = [], pickedDay = null, pickedSlot = null, minutes = 30;
+  var tzName = '';
+  try { tzName = new Intl.DateTimeFormat('en-CA',{timeZoneName:'short'}).formatToParts(new Date()).filter(function(p){return p.type==='timeZoneName';})[0].value; } catch(e){}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function dayKey(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+  function timeLabel(d){return d.toLocaleTimeString('en-CA',{hour:'numeric',minute:'2-digit'});}
+  function longDate(d){return d.toLocaleDateString('en-CA',{weekday:'long',month:'long',day:'numeric'});}
+  function fallback(){
+    body.innerHTML = '<div style="background:#fff;border-radius:14px;overflow:hidden"><div class="calendly-inline-widget" data-url="'+CALENDLY+'" style="min-width:300px;height:700px"></div></div>';
+    var s = document.createElement('script'); s.src = 'https://assets.calendly.com/assets/external/widget.js'; s.async = true; document.body.appendChild(s);
+  }
+  function load(){
+    if (BOOKING_URL.indexOf('PASTE') === 0) { fallback(); return; }
+    fetch(BOOKING_URL).then(function(r){return r.json();}).then(function(j){
+      if (!j || !j.ok) throw 0;
+      minutes = j.minutes || 30;
+      document.getElementById('nwcalSub').textContent = 'Ethan calls you. About ' + minutes + ' minutes. No pressure.';
+      slots = j.slots.map(function(s){return new Date(s);});
+      byDay = {}; dayKeys = [];
+      slots.forEach(function(d){var k=dayKey(d); if(!byDay[k]){byDay[k]=[];dayKeys.push(k);} byDay[k].push(d);});
+      if (!dayKeys.length) { body.innerHTML = '<p class="msg">No open times right now. Email <a href="mailto:keizs.newwave@gmail.com">keizs.newwave@gmail.com</a> and Ethan will find a time.</p>'; return; }
+      pickedDay = dayKeys[0]; renderPick();
+    }).catch(fallback);
+  }
+  function renderPick(){
+    var h = '<p class="lbl">1. Pick a day</p><div class="days">';
+    dayKeys.forEach(function(k){
+      var d = byDay[k][0];
+      h += '<button type="button" class="day'+(k===pickedDay?' on':'')+'" data-k="'+k+'">'+d.toLocaleDateString('en-CA',{weekday:'short'})+'<b>'+d.getDate()+'</b><small>'+d.toLocaleDateString('en-CA',{month:'short'})+'</small></button>';
+    });
+    h += '</div><p class="lbl" style="margin-top:20px">2. Pick a time'+(tzName?' <span style="text-transform:none;letter-spacing:0;color:#8ea0b2;font-weight:500">(your time, '+esc(tzName)+')</span>':'')+'</p><div class="times">';
+    byDay[pickedDay].forEach(function(d,i){ h += '<button type="button" class="time" data-i="'+i+'">'+timeLabel(d)+'</button>'; });
+    h += '</div>';
+    body.innerHTML = h;
+    body.querySelectorAll('.day').forEach(function(b){ b.onclick = function(){ pickedDay = b.getAttribute('data-k'); renderPick(); }; });
+    body.querySelectorAll('.time').forEach(function(b){ b.onclick = function(){ pickedSlot = byDay[pickedDay][+b.getAttribute('data-i')]; renderForm(); }; });
+  }
+  function renderForm(err){
+    var h = '<p class="lbl">3. Your details</p><div class="pick"><span><b>'+esc(longDate(pickedSlot))+'</b> at <b>'+esc(timeLabel(pickedSlot))+'</b></span><button type="button" class="link" id="nwBack">Change time</button></div>'+
+      '<form id="nwForm" novalidate><div class="row"><label>Your name<input name="name" autocomplete="name" required></label><label>Business name<input name="business" autocomplete="organization"></label></div>'+
+      '<div class="row"><label>Phone (Ethan will call this number)<input name="phone" type="tel" autocomplete="tel" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label></div>'+
+      '<label>Anything Ethan should know? (optional)<textarea name="note" rows="3" placeholder="What kind of business, how many calls you miss, questions..."></textarea></label>'+
+      '<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">'+
+      (err?'<p class="msg err">'+esc(err)+'</p>':'')+
+      '<button class="btn" type="submit" style="justify-self:start">Book my call</button></form>';
+    body.innerHTML = h;
+    document.getElementById('nwBack').onclick = renderPick;
+    document.getElementById('nwForm').onsubmit = function(e){
+      e.preventDefault();
+      var f = e.target, data = {start: pickedSlot.toISOString()};
+      ['name','business','phone','email','note','website'].forEach(function(n){ data[n] = f[n].value.trim(); });
+      if (!data.name || !data.phone || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email)) { renderForm('Please add your name, phone number and a valid email.'); fill(f,data); return; }
+      var btn = f.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'Booking...';
+      fetch(BOOKING_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)})
+        .then(function(r){return r.json();}).then(function(j){
+          if (j && j.ok) { renderDone(data); }
+          else { var msg = (j && j.error) || 'Something went wrong. Please try again.'; if (/taken/.test(msg)) { load(); setTimeout(function(){ body.insertAdjacentHTML('afterbegin','<p class="msg err">'+esc(msg)+'</p>'); }, 1500); } else { renderForm(msg); } }
+        }).catch(function(){ renderForm('Could not reach the calendar. Please try again, or email keizs.newwave@gmail.com.'); });
+    };
+  }
+  function fill(f,data){ var nf=document.getElementById('nwForm'); ['name','business','phone','email','note'].forEach(function(n){ nf[n].value = data[n]||''; }); }
+  function renderDone(data){
+    body.innerHTML = '<div class="done"><span class="tick"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#04201c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'+
+      '<h3 style="margin:0;font-size:24px;color:#fff">You\'re booked, '+esc(data.name.split(' ')[0])+'!</h3>'+
+      '<p class="msg">'+esc(longDate(pickedSlot))+' at '+esc(timeLabel(pickedSlot)).replace(/\.$/,'')+'. Ethan will call you at '+esc(data.phone)+'.<br>A confirmation is on its way to '+esc(data.email)+'.</p></div>';
+  }
+  load();
+})();
+</script>
+</div>
 </section>
 </div>
 
