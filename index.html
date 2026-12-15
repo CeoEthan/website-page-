@@ -181,7 +181,7 @@ footer{border-top:1px solid #13283c}
 <p id="monthL" class="grad" style="margin:8px 0 0;font-family:'Space Grotesk',sans-serif;font-size:52px;font-weight:700;line-height:1">$5,196</p>
 <p style="margin:12px 0 0;font-size:15px;color:#d6dee6">That's about <strong id="yearL" style="color:#fff">$62,400</strong> a year.</p>
 </div>
-<p style="margin:0;font-size:15px;line-height:1.55;color:#d6dee6">NewWave Starter is $200 a month. <span id="be">Saving just one job a month pays for it.</span></p>
+<p style="margin:0;font-size:15px;line-height:1.55;color:#d6dee6">NewWave Starter is $199 a month. <span id="be">Saving just one job a month pays for it.</span></p>
 <a class="btn cta" href="#contact" style="align-self:flex-start;padding:14px 22px">Stop the leak, book a free call</a>
 </div>
 </div>
@@ -264,7 +264,7 @@ footer{border-top:1px solid #13283c}
 <div class="grid" style="margin-top:36px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:stretch">
 <div class="card" style="border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:14px">
 <h3 style="font-size:22px">Starter</h3><p style="margin:0;font-size:15px">Never miss a call again.</p>
-<p class="price">$200<span>/month</span></p><p style="margin:0;font-size:14px;color:#8ea0b2">+ $250 one-time setup</p>
+<p class="price">$199<span>/month</span></p><p style="margin:0;font-size:14px;color:#8ea0b2">+ $249 one-time setup</p>
 <ul class="l" style="margin:0;font-size:16px;line-height:1.7"><li>AI answers your existing number</li><li>Answers questions about your business</li><li>Takes booking requests for your open times</li><li>Emails you every lead and booking request, marked urgent or not</li><li>Emails callers a confirmation, if they'd like one</li><li>About 100 calls a month</li></ul>
 </div>
 <div class="card" style="background:#123a44;border:2px solid #2dd4bf;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:14px">
@@ -439,7 +439,7 @@ footer{border-top:1px solid #13283c}
     if(!(j>0)||!(m>0)){document.getElementById('monthL').textContent='$0';document.getElementById('yearL').textContent='$0';return;}
     document.getElementById('monthL').textContent=money(j*m*4.33);
     document.getElementById('yearL').textContent=money(j*m*52);
-    document.getElementById('be').textContent=j>=200?'Saving just one job a month pays for it.':'Saving just '+Math.ceil(200/j)+' jobs a month pays for it.';
+    document.getElementById('be').textContent=j>=199?'Saving just one job a month pays for it.':'Saving just '+Math.ceil(199/j)+' jobs a month pays for it.';
   }
   function fromSliders(){jobN.value=job.value;missedN.value=missed.value;calc(+job.value,+missed.value);}
   function fromBoxes(){
