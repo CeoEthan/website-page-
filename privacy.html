@@ -3,97 +3,113 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Privacy Policy | NewWave</title>
+<title>Privacy policy | NewWave</title>
 <meta name="description" content="How NewWave collects, uses and protects personal information.">
-
 <style>
-  :root{--navy:#0b2545;--navy2:#162f4e;--teal:#13a89e;--teal-lt:#e6f6f4;--ink:#1f2933;--muted:#607186;--border:#cbd2d9;--bg:#f7fafc}
-  *{box-sizing:border-box}
-  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.6;font-size:16px}
-  header{background:var(--navy);border-bottom:5px solid var(--teal)}
-  .bar{max-width:880px;margin:0 auto;padding:20px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-  .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-  .brand svg{flex:none}
-  .brand b{font-size:24px;color:#fff;letter-spacing:-.3px}.brand b span{color:var(--teal)}
-  .back{color:#a9b8c9;text-decoration:none;font-size:14px}.back:hover{color:#fff}
-  main{max-width:880px;margin:0 auto;padding:36px 22px 48px}
-  h1{color:var(--navy);font-size:34px;line-height:1.2;margin:0 0 6px}
-  .updated{color:var(--muted);font-size:14px;margin:0 0 22px}
-  .lead{background:var(--teal-lt);border-left:4px solid var(--teal);border-radius:8px;padding:16px 18px;margin:0 0 28px}
-  h2{color:var(--navy);font-size:21px;margin:34px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--teal-lt)}
-  ul{padding-left:22px}li{margin:6px 0}li::marker{color:var(--teal)}
-  .tbl{overflow-x:auto;margin:8px 0 14px}
-  table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
-  th,td{border:1px solid var(--border);padding:10px 12px;text-align:left;vertical-align:top}
-  th{background:var(--teal-lt);color:var(--navy);border-bottom:2px solid var(--teal)}
-  td:first-child{font-weight:600;color:var(--navy);background:var(--bg)}
-  a{color:var(--teal)}
-  footer{background:var(--navy);color:#a9b8c9;font-size:14px}
-  footer .bar{flex-wrap:wrap}
-  footer a{color:#fff}
+:root{--bg:#0b1b2e;--card:#12283f;--line:#1f3b57;--text:#e8f1f5;--mute:#9db2bf;--teal:#2fd0c0;--ink:#062029;box-sizing:border-box}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--teal)}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:5;background:rgba(11,27,46,.96);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding-top:12px;padding-bottom:12px}
+.logo{font-weight:800;font-size:1.25rem;color:var(--text);text-decoration:none;margin-right:auto}
+.logo span{color:var(--teal)}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+nav a{color:var(--mute);text-decoration:none;font-size:.95rem}
+nav a:hover{color:var(--text)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+h1{font-size:clamp(2.3rem,7vw,3.8rem);line-height:1.05;margin:.2em 0 .4em;letter-spacing:-.02em}
+h2{font-size:clamp(1.6rem,4.5vw,2.2rem);line-height:1.15;margin:0 0 .6em}
+h3{margin:0 0 .3em;font-size:1.1rem}
+p{margin:0 0 1em;max-width:68ch}
+.mute{color:var(--mute)}
+.btn{display:inline-block;background:var(--teal);color:var(--ink);font-weight:700;padding:13px 22px;border-radius:8px;text-decoration:none;margin:4px 8px 4px 0}
+.btn.alt{background:transparent;color:var(--text);border:1px solid var(--teal)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+.card.best{border-color:var(--teal)}
+.price{font-size:1.9rem;font-weight:800;margin:.2em 0}
+.price small{font-size:1rem;font-weight:400;color:var(--mute)}
+ul{padding-left:1.2em;margin:.5em 0}
+li{margin:.3em 0}
+.hero{padding-top:48px}
+.call{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;max-width:560px;margin-top:28px}
+.call b{color:var(--teal)}
+.mail{background:var(--bg);border:1px dashed var(--line);border-radius:8px;padding:12px 14px;margin:10px 0;font-size:.95rem}
+.stat{font-size:2.2rem;font-weight:800;color:var(--teal);line-height:1.1}
+.src{font-size:.85rem}
+.calc label{display:block;margin:14px 0 4px;font-weight:600}
+.calc .row{display:flex;gap:12px;align-items:center}
+.calc input[type=range]{flex:1;accent-color:var(--teal)}
+.calc input[type=number]{width:96px;padding:8px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit}
+.big{font-size:2.4rem;font-weight:800;color:var(--teal)}
+blockquote{margin:0;font-style:italic}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:.7em 0 0}
+.tags span{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:4px 12px;margin:4px 6px 4px 0;font-size:.9rem;color:var(--mute)}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mute);font-size:.9rem}
+.legal h2{margin-top:1.6em;font-size:1.35rem}
 </style>
 </head>
 <body>
-<header><div class="bar">
-  <a class="brand" href="/"><svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#13a89e"/><path d="M9 16c3-4 6-4 8 0s5 4 8 0 5-3 6 0" stroke="#9bdad5" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M9 23c3-4 6-4 8 0s5 4 8 0 5-3 6 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="29" cy="30" r="2.3" fill="#fbe08a"/></svg><b>New<span>Wave</span></b></a>
-  <a class="back" href="/">&larr; Back to home</a>
+<header><div class="wrap">
+<a class="logo" href="index.html">New<span>Wave</span></a>
+<nav aria-label="Main"><a href="index.html#how">How it works</a><a href="index.html#pricing">Pricing</a><a href="index.html#contact">Contact</a></nav>
 </div></header>
+<main class="legal"><div class="wrap" style="padding-top:40px;padding-bottom:40px">
+<h1 style="font-size:clamp(2rem,6vw,3rem)">Privacy policy</h1>
+<p class="mute">Last updated: December 14, 2026</p>
+<p>NewWave is a company based in Peterborough, Ontario. NewWave provides an AI receptionist service to small businesses across Canada. This page explains what personal information NewWave handles and why. NewWave follows Canada’s Personal Information Protection and Electronic Documents Act (PIPEDA).</p>
 
-<main>
-<h1>Privacy Policy</h1>
-<p class="updated">Last updated: December 14, 2026</p>
+<h2>Whose information is handled</h2>
+<p><b>Business owners</b> who contact NewWave or become clients, and <b>callers</b> who phone a client’s business and speak with its NewWave receptionist.</p>
 
-<p class="lead">NewWave collects only what it needs to run its AI receptionist, never sells personal information, and follows Canada&rsquo;s federal privacy law (PIPEDA).</p>
-
-<h2>What we collect and why</h2>
-<div class="tbl"><table>
-<tr><th>Who</th><th>What we collect</th><th>Why</th></tr>
-<tr><td>Callers to our clients&rsquo; businesses</td><td>Name, phone number, email if they give it, what they need, job or vehicle details, preferred appointment time, a recording and transcript of the call, and a written summary</td><td>To answer the call, take or book the appointment, send the details to the business they called, and check and improve the receptionist</td></tr>
-<tr><td>Our clients (business owners)</td><td>Name, business name, phone, email, business details and payment records</td><td>To set up and run their receptionist, contact them and bill them</td></tr>
-<tr><td>People who book a call with us</td><td>Name, email, phone number and anything they type in the booking form</td><td>To hold the call they booked</td></tr>
-<tr><td>Website visitors</td><td>Nothing directly. Our website, booking and voice demo providers may use basic cookies or logs</td><td>To run those services</td></tr>
-</table></div>
-
-<h2>Call recordings and AI</h2>
+<h2>What is collected</h2>
 <ul>
-<li>Calls answered by a NewWave receptionist are recorded and transcribed. The receptionist lets callers know at the start of the call.</li>
-<li>Calls are handled by AI software. Callers can ask at any time whether they are speaking with AI, and it will tell them.</li>
-<li>The business a caller called can ask us for the recording of that call.</li>
+<li><b>From prospective and current clients:</b> name, business name, phone number, email address, and the details of services, prices, hours and service area needed to set up the receptionist. Billing details are handled by NewWave’s payment provider.</li>
+<li><b>From callers:</b> what is said on the call, and the details given, such as name, phone number, the job needed and when it’s wanted. A call may be recorded and transcribed.</li>
+<li><b>From this website:</b> if you book a call or email NewWave, the details you send are received. NewWave doesn’t run advertising trackers on this site.</li>
 </ul>
 
-<h2>Who we share it with</h2>
+<h2>How it is used</h2>
 <ul>
-<li><strong>The business the caller called.</strong> Call details go to that business only, so it can follow up.</li>
-<li><strong>Service providers that run the receptionist:</strong> voice and phone providers (such as Vapi and Twilio), the AI model and voice providers, and our email, calendar and booking tools (such as Google and Calendly). They only process information to provide their service to us. Some are based in the United States, so information may be stored or processed outside Canada.</li>
-<li><strong>When the law requires it.</strong></li>
+<li>To answer calls for clients and send them the lead by email (and by text if they choose that add-on).</li>
+<li>To send a confirmation to a caller, only if the caller asks for one.</li>
+<li>To set up, test, improve and support the service, and to produce each client’s monthly call summary.</li>
+<li>To reply to enquiries, invoice clients and meet legal obligations.</li>
 </ul>
-<p>We never sell personal information and never use callers&rsquo; details to market to them.</p>
+<p>NewWave doesn’t sell personal information and doesn’t use caller information to market to callers.</p>
 
-<h2>How long we keep it and how it&rsquo;s protected</h2>
-<ul>
-<li>Call details, recordings and transcripts are kept while the client uses NewWave, and deleted within 90 days after they cancel, unless the law requires us to keep them longer.</li>
-<li>Booking and billing records are kept as long as Canadian tax rules require.</li>
-<li>Information is stored with our service providers behind password-protected accounts. Only NewWave&rsquo;s owner can access call recordings and caller details.</li>
-</ul>
+<h2>Who else handles it</h2>
+<p>NewWave uses trusted service providers to run the service, such as its voice AI platform (Vapi), email and calendar tools (including Google and Calendly), and website hosting (GitHub). They handle information only to provide their service to NewWave. Some are based in the United States or elsewhere, so personal information may be stored or processed outside Canada and may be accessible to courts and authorities in those countries. Their own privacy policies also apply.</p>
+<p>A caller’s information is passed to the client business that was called, since the service exists to deliver it to them. Each client is responsible for how it uses that information.</p>
 
-<h2>Your rights</h2>
-<p>You can ask us at any time:</p>
-<ul>
-<li>what personal information we hold about you,</li>
-<li>to correct it if it&rsquo;s wrong,</li>
-<li>to delete it, where the law allows.</li>
-</ul>
-<p>We answer within 30 days. If you called one of our clients, you can also contact that business directly.</p>
+<h2>Call recording and AI</h2>
+<p>The receptionist is an AI. If a caller sincerely asks whether they’re speaking with an AI, it says so. Clients are responsible for telling callers when calls are recorded, and greetings are set up with each client to do that.</p>
+
+<h2>Email and text messages</h2>
+<p>Marketing emails are sent only with consent, as Canada’s Anti-Spam Legislation (CASL) requires, and every one includes an unsubscribe option. Messages about your account or service, or a confirmation a caller requested, aren’t marketing.</p>
+
+<h2>How long it is kept</h2>
+<p>Call recordings, transcripts and lead details are kept only as long as needed to provide the service, then deleted within 90 days after a client cancels, unless the law requires them to be kept longer. Clients can ask for specific calls to be deleted sooner.</p>
+
+<h2>Keeping it safe</h2>
+<p>Access to the information is limited, reputable providers are used, and accounts are protected with strong passwords. No system is perfectly secure. If a breach creates a real risk of serious harm, the people affected and the Privacy Commissioner of Canada will be notified as the law requires.</p>
+
+<h2>Your choices</h2>
+<p>You can ask to see the personal information NewWave holds about you, correct it, or have it deleted, and you can withdraw your consent at any time, subject to legal limits. Email the contact below and a response will be sent within 30 days.</p>
 
 <h2>Contact</h2>
-<p>NewWave, Peterborough, Ontario. Privacy contact: Ethan Keizs, <a href="mailto:keizs.newwave@gmail.com">keizs.newwave@gmail.com</a>.</p>
-<p>If you&rsquo;re not satisfied with our answer, you can contact the <a href="https://www.priv.gc.ca" target="_blank" rel="noopener">Office of the Privacy Commissioner of Canada</a>.</p>
-<p>We may update this policy. The date at the top shows the latest version.</p>
-</main>
+<p>Privacy contact: Ethan Keizs, Founder &amp; CEO<br><a href="mailto:keizs.newwave@gmail.com">keizs.newwave@gmail.com</a><br>NewWave, Peterborough, Ontario</p>
+<p>If a concern can’t be resolved, you can contact the <a href="https://www.priv.gc.ca">Office of the Privacy Commissioner of Canada</a>.</p>
 
-<footer><div class="bar">
-  <span>&copy; 2026 NewWave &middot; Canadian-owned &middot; Based in Peterborough, Ontario</span>
-  <a href="/">newwavecanada.ca</a>
-</div></footer>
+<h2>Changes</h2>
+<p>If this policy changes, the date at the top will be updated.</p>
+</div></main>
+<footer><div class="wrap">© 2026 NewWave. Canadian-owned, based in Peterborough, Ontario. <a href="index.html">Back to home</a></div></footer>
 </body>
 </html>
