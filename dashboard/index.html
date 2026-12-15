@@ -230,7 +230,7 @@ const ahead=(days,h,m)=>{const d=new Date(now);d.setDate(d.getDate()+days);d.set
 // Sample calls (fictional)
 const calls=[
 {n:'Sarah Mitchell',p:'705-555-0142',job:'Auto',when:at(0,7,12),dur:'3:41',urgent:true,out:'booked',bk:ahead(0,10,0),car:'2016 Honda Civic',addr:'Lakefield',email:true,
- s:'Car won’t start this morning, clicking sound when turning the key. Needs it for work today. Booked a battery and starter check at 10.',
+ s:'Car won’t start this morning, clicking sound when turning the key. Needs it for work today. Booked a battery and starter check this morning.',
  tx:[['c','Hi, my car won’t start. It just clicks when I turn the key.'],['r','Ah, that’s no fun. Is the car somewhere safe right now?'],['c','Yeah, it’s in my driveway in Lakefield.'],['r','Okay, good. Is this urgent, or is a normal callback okay?'],['c','Pretty urgent, I need it for work.'],['r','Got it. I’ve got 10 this morning free. Want me to book that?'],['c','Yes please.'],['r','You’re all set for today at 10. I’m sending this to Mike’s team right now.']]},
 {n:'Dave Thompson',p:'705-555-0187',job:'Plumbing',when:at(0,1,48),dur:'4:05',urgent:true,out:'callback',addr:'Monaghan Rd, Peterborough',after:true,
  s:'Water leaking from under the kitchen sink, slow but steady. Shut off the valve under the sink. Wants a plumber first thing.',
@@ -238,13 +238,13 @@ const calls=[
 {n:'Priya Shah',p:'705-555-0119',job:'Heating',when:at(1,18,22),dur:'2:58',urgent:false,out:'booked',bk:ahead(2,13,0),addr:'Bridgenorth',email:true,after:true,
  s:'Furnace making a rattling noise when it starts. Heat still working. Booked a furnace check.'},
 {n:'Mark Allen',p:'705-555-0163',job:'Auto',when:at(1,11,5),dur:'2:12',urgent:false,out:'booked',bk:ahead(1,9,0),car:'2019 Ford F-150',addr:'Peterborough',
- s:'Due for an oil change and wants the brakes looked at, slight squeal. Booked for tomorrow morning.'},
+ s:'Due for an oil change and wants the brakes looked at, slight squeal. Booked an oil change and brake check.'},
 {n:'Jen Kowalski',p:'705-555-0128',job:'Electrical',when:at(2,20,40),dur:'3:20',urgent:true,out:'callback',addr:'Millbrook',after:true,
  s:'Breaker for the kitchen keeps tripping, burning smell earlier but none now. Told to keep it off and call 911 if smoke. Urgent callback.'},
 {n:'Tom Riley',p:'705-555-0175',job:'Heating',when:at(2,9,30),dur:'1:54',urgent:false,out:'info',addr:'Peterborough',
  s:'Asked if Ridgeview does furnace tune-ups and how far ahead to book. Will call back to book after checking his schedule.'},
 {n:'Angela Brooks',p:'705-555-0151',job:'Plumbing',when:at(3,15,16),dur:'2:44',urgent:false,out:'booked',bk:ahead(3,11,0),addr:'Norwood',email:true,
- s:'Toilet keeps running. Booked a visit Thursday at 11.'},
+ s:'Toilet keeps running. Booked a plumber visit.'},
 {n:'Kevin O’Neil',p:'705-555-0190',job:'Auto',when:at(4,8,2),dur:'3:10',urgent:true,out:'callback',car:'2014 Toyota RAV4',addr:'Hwy 7 near Havelock',
  s:'Stranded with a flat and no spare. Needs a tow to the shop. Urgent, sent to the on-call tech.'},
 {n:'Lisa Chen',p:'705-555-0134',job:'Auto',when:at(5,13,25),dur:'2:30',urgent:false,out:'booked',bk:ahead(5,14,0),car:'2018 Mazda CX-5',addr:'Peterborough',
@@ -254,7 +254,7 @@ const calls=[
 {n:'Emily Ward',p:'705-555-0158',job:'Heating',when:at(6,22,15),dur:'3:52',urgent:true,out:'callback',addr:'Lakefield',after:true,
  s:'No heat, house is at 15°C, baby at home. Has a space heater for now. Urgent, on-call tech notified.'},
 {n:'Chris Dube',p:'705-555-0181',job:'Auto',when:at(6,16,45),dur:'2:05',urgent:false,out:'booked',bk:ahead(6,9,30),car:'2020 Chevy Equinox',addr:'Peterborough',
- s:'Winter tire changeover, tires already on rims. Booked Saturday morning.'}
+ s:'Winter tire changeover, tires already on rims. Booked a changeover.'}
 ];
 // fill a few counts so the week looks busy
 const extraByDay=[4,6,5,7,3,6,4];
