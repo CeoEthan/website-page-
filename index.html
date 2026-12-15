@@ -414,8 +414,9 @@ footer{border-top:1px solid #13283c}
   function timeLabel(d){return d.toLocaleTimeString('en-CA',{hour:'numeric',minute:'2-digit'});}
   function longDate(d){return d.toLocaleDateString('en-CA',{weekday:'long',month:'long',day:'numeric'});}
   function fallback(){
-    body.innerHTML = '<div style="background:#fff;border-radius:14px;overflow:hidden"><div class="calendly-inline-widget" data-url="'+CALENDLY+'" style="min-width:300px;height:700px"></div></div>';
-    var s = document.createElement('script'); s.src = 'https://assets.calendly.com/assets/external/widget.js'; s.async = true; document.body.appendChild(s);
+    body.innerHTML = '<p class="msg" style="margin-top:0">Pick a time that works for you, and Ethan will call you.</p>'+
+      '<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px"><a class="btn" href="'+CALENDLY.split('?')[0]+'" target="_blank" rel="noopener">See open times</a>'+
+      '<a class="btn2" href="mailto:keizs.newwave@gmail.com?subject=Book%20a%20NewWave%20call">Email Ethan instead</a></div>';
   }
   function load(){
     if (BOOKING_URL.indexOf('PASTE') === 0) { fallback(); return; }
