@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NewWave Owner</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1a2e;--panel:#12263f;--line:#1f3a5c;--ink:#e8f0f8;--mute:#93a8c2;--teal:#19c3b1;--red:#ff6b6b;--amber:#ffc35c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top)) 16px 10px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+header b{font-size:20px}header b span{color:var(--teal)}
+main{max-width:900px;margin:0 auto;padding:16px}
+h1{font-size:26px;margin:4px 0 14px}
+h2{font-size:18px;margin:22px 0 8px}
+button{font:inherit;font-weight:600;border:0;border-radius:12px;min-height:44px;padding:0 16px;cursor:pointer;background:var(--teal);color:#04211d}
+button.ghost{background:transparent;color:var(--mute);border:1px solid var(--line)}
+button.bad{background:transparent;color:var(--red);border:1px solid var(--red)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+input{font:inherit;font-size:16px;width:100%;min-height:48px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);margin:6px 0 14px}
+label{color:var(--mute);font-size:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:10px 0}
+.card .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.card .t{font-weight:700}.card .m{color:var(--mute);font-size:14px}
+.card p{margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;background:var(--line);color:var(--ink)}
+.tag.urgent{background:var(--red);color:#2a0606}.tag.ok{background:var(--teal);color:#04211d}.tag.warn{background:var(--amber);color:#2a1d00}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+.stat .n{font-size:30px;font-weight:700;color:var(--teal)}.stat .l{color:var(--mute);font-size:14px}
+.empty,.err,.load{color:var(--mute);padding:28px 8px;text-align:center}
+.err{color:var(--red)}
+.box{max-width:420px;margin:8vh auto;padding:0 16px}
+.box h1{font-size:32px}.box h1 span{color:var(--teal)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;overflow-x:auto;background:#081425;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{flex:1 0 auto;background:transparent;color:var(--mute);border-radius:0;min-height:62px;font-size:13px;padding:0 12px}
+nav button.on{color:var(--teal);box-shadow:inset 0 3px 0 var(--teal)}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<div id="setup" class="box hidden">
+  <h1>New<span>Wave</span></h1>
+  <p>One-time setup on this device. Paste your Supabase <b>publishable (anon) key</b>. It's in Supabase under Project Settings → API Keys. Never paste the service_role or secret key here.</p>
+  <form id="setupForm">
+    <label for="anonKey">Publishable key</label>
+    <input id="anonKey" autocomplete="off" required>
+    <button type="submit">Save</button>
+  </form>
+  <p id="setupMsg" class="err"></p>
+</div>
+
+<div id="login" class="box hidden">
+  <h1>New<span>Wave</span></h1>
+  <p class="m" style="color:var(--mute)">Owner sign in</p>
+  <form id="loginForm">
+    <label for="email">Email</label>
+    <input id="email" type="email" autocomplete="username" required>
+    <label for="password">Password</label>
+    <input id="password" type="password" autocomplete="current-password" required>
+    <button type="submit" style="width:100%">Sign in</button>
+  </form>
+  <p id="loginMsg" class="err"></p>
+  <p><button class="ghost" id="resetKey" type="button">Change Supabase key</button></p>
+</div>
+
+<div id="app" class="hidden">
+  <header><b>New<span>Wave</span></b><button class="ghost" id="signOut" type="button">Sign out</button></header>
+  <main id="view"><div class="load">Loading…</div></main>
+  <nav id="tabs"></nav>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+{
+const URL_ = 'https://trrptdphmnhgzvnwagfl.supabase.co';
+const KEY_STORE = 'nw_anon_key';
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pick = (r, keys) => { for (const k of keys) if (r && r[k] !== undefined && r[k] !== null && r[k] !== '' && r[k] !== 'not given') return r[k]; return ''; };
+const when = v => { if (!v) return ''; const d = new Date(v); return isNaN(d) ? String(v) : d.toLocaleString('en-CA', {timeZone:'America/Toronto', month:'short', day:'numeric', hour:'numeric', minute:'2-digit'}); };
+const money = v => v === '' || v == null ? '' : Number(v).toLocaleString('en-CA', {style:'currency', currency:'CAD'});
+const show = id => ['setup','login','app'].forEach(x => $(x).classList.toggle('hidden', x !== id));
+let sb = null, bizMap = {};
+
+const getKey = () => { try { return localStorage.getItem(KEY_STORE) || ''; } catch { return ''; } };
+const setKey = k => { try { localStorage.setItem(KEY_STORE, k); return true; } catch { return false; } };
+
+function start() {
+  const key = getKey();
+  if (!key) return show('setup');
+  sb = supabase.createClient(URL_, key);
+  sb.auth.getSession().then(({data}) => data.session ? gate() : show('login'));
+}
+
+$('setupForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const k = $('anonKey').value.trim();
+  if (/service_role|sb_secret_/i.test(k) || (k.split('.').length === 3 && atob(k.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')).includes('service_role'))) {
+    $('setupMsg').textContent = "That's a secret key. Don't use it here. Use the publishable / anon key.";
+    return;
+  }
+  if (!setKey(k)) { $('setupMsg').textContent = "This browser won't save settings. Try a normal (not private) window."; return; }
+  start();
+});
+$('resetKey').addEventListener('click', () => { try { localStorage.removeItem(KEY_STORE); } catch {} show('setup'); });
+
+$('loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  $('loginMsg').textContent = '';
+  const { error } = await sb.auth.signInWithPassword({ email: $('email').value.trim(), password: $('password').value });
+  if (error) { $('loginMsg').textContent = error.message; return; }
+  $('password').value = '';
+  gate();
+});
+$('signOut').addEventListener('click', async () => { await sb.auth.signOut(); show('login'); });
+
+async function gate() {
+  const { data, error } = await sb.rpc('my_role');
+  if (error || data !== 'owner') {
+    await sb.auth.signOut();
+    show('login');
+    $('loginMsg').textContent = error ? "Couldn't confirm your access: " + error.message : 'No access. This app is for the NewWave owner only.';
+    return;
+  }
+  show('app');
+  const b = await sb.from('businesses').select('*');
+  bizMap = {}; (b.data || []).forEach(x => bizMap[x.id] = pick(x, ['name','business_name']) || 'Unnamed business');
+  go(location.hash.slice(1) || 'today');
+}
+
+const tabs = [
+  ['today','Today'],['alerts','Alerts'],['leads','Leads'],['calls','Calls'],
+  ['clients','Clients'],['approvals','Approvals'],['money','Money']
+];
+$('tabs').innerHTML = tabs.map(([id, l]) => `<button type="button" data-t="${id}">${l}</button>`).join('');
+$('tabs').addEventListener('click', e => { const t = e.target.closest('button'); if (t) go(t.dataset.t); });
+addEventListener('hashchange', () => { if (!$('app').classList.contains('hidden')) go(location.hash.slice(1) || 'today'); });
+
+function go(t) {
+  if (!pages[t]) t = 'today';
+  if (location.hash.slice(1) !== t) history.replaceState(null, '', '#' + t);
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+  $('view').innerHTML = '<div class="load">Loading…</div>';
+  pages[t]().catch(err => $('view').innerHTML = `<div class="err">Something went wrong: ${esc(err.message || err)}</div>`);
+}
+
+async function rows(table, order = 'created_at', limit = 200) {
+  let q = sb.from(table).select('*').limit(limit);
+  let r = await q.order(order, { ascending: false });
+  if (r.error && /column/i.test(r.error.message)) r = await sb.from(table).select('*').limit(limit);
+  if (r.error) throw new Error(table + ': ' + r.error.message);
+  return r.data || [];
+}
+const biz = r => bizMap[r.business_id] || (r.business_id ? 'Unknown business' : 'No business yet');
+const list = (title, items, render, empty) =>
+  `<h1>${title}</h1>` + (items.length ? items.map(render).join('') : `<div class="empty">${empty}</div>`);
+
+const isOpenAlert = a => !(a.handled === true || a.is_read === true || a.read_at || a.handled_at || a.resolved === true || /handled|resolved|read|closed/i.test(a.status || ''));
+const isUrgent = r => r.urgent === true || r.is_urgent === true || /urgent/i.test(r.priority || '') || r.structured_data?.urgent === true;
+
+const pages = {
+  async today() {
+    const ov = await sb.rpc('company_overview');
+    const [leads, alerts, outbox] = await Promise.all([rows('leads', 'created_at', 50), rows('alerts', 'created_at', 100), rows('outbox', 'created_at', 100)]);
+    const waiting = outbox.filter(o => o.status === 'draft');
+    let stats = [];
+    if (!ov.error && ov.data) {
+      const o = Array.isArray(ov.data) ? ov.data[0] : ov.data;
+      if (o && typeof o === 'object') stats = Object.entries(o).filter(([,v]) => typeof v !== 'object').map(([k, v]) => [k.replace(/_/g,' ').replace(/^./, c => c.toUpperCase()), v]);
+    }
+    if (!stats.length) stats = [['New leads', leads.filter(l => (l.status || 'new') === 'new').length], ['Open alerts', alerts.filter(isOpenAlert).length], ['Waiting for your OK', waiting.length], ['Clients', Object.keys(bizMap).length]];
+    $('view').innerHTML = `<h1>Today</h1><div class="stats">${stats.map(([l, n]) => `<div class="stat"><div class="n">${esc(n)}</div><div class="l">${esc(l)}</div></div>`).join('')}</div>
+      <h2>Needs your OK</h2>${waiting.length ? waiting.slice(0, 5).map(o => `<div class="card"><div class="t">${esc(pick(o, ['subject','channel','type']) || 'Message')}</div><div class="m">To ${esc(pick(o, ['to','recipient','to_address','to_number']) || 'unknown')}</div></div>`).join('') + `<div class="row"><button type="button" onclick="location.hash='approvals'">Open approvals</button></div>` : '<div class="empty">Nothing waiting. You\'re all caught up.</div>'}`;
+  },
+
+  async alerts() {
+    const a = await rows('alerts');
+    a.sort((x, y) => isOpenAlert(y) - isOpenAlert(x));
+    $('view').innerHTML = list('Alerts', a, r => `<div class="card"><div class="top"><span class="t">${esc(pick(r, ['title','type','kind']) || 'Alert')}</span>${isOpenAlert(r) ? '<span class="tag warn">New</span>' : '<span class="tag">Handled</span>'}</div>
+      <div class="m">${esc(when(r.created_at))}</div>${pick(r, ['message','body','details']) ? `<p>${esc(pick(r, ['message','body','details']))}</p>` : ''}
+      ${isOpenAlert(r) ? `<div class="row"><button type="button" data-handle="${esc(r.id)}">Mark handled</button></div>` : ''}</div>`, 'No alerts.');
+    $('view').querySelectorAll('[data-handle]').forEach(b => b.addEventListener('click', async () => {
+      const r = a.find(x => String(x.id) === b.dataset.handle); const now = new Date().toISOString();
+      const patch = 'handled' in r ? {handled: true} : 'handled_at' in r ? {handled_at: now} : 'read_at' in r ? {read_at: now} : 'is_read' in r ? {is_read: true} : 'resolved' in r ? {resolved: true} : null;
+      if (!patch) { b.textContent = "Can't mark this one"; return; }
+      b.disabled = true; const { error } = await sb.from('alerts').update(patch).eq('id', r.id);
+      if (error) { b.disabled = false; b.textContent = 'Failed: ' + error.message; } else go('alerts');
+    }));
+  },
+
+  async leads() {
+    const l = await rows('leads');
+    $('view').innerHTML = list('Leads', l, r => `<div class="card"><div class="top"><span class="t">${esc(pick(r, ['name','caller_name','contact_name']) || 'No name given')}</span>
+      <span>${isUrgent(r) ? '<span class="tag urgent">Urgent</span> ' : ''}<span class="tag">${esc(r.status || 'new')}</span></span></div>
+      <div class="m">${esc(biz(r))} · ${esc(when(r.created_at))}</div>
+      <p>${esc([pick(r, ['phone','callback_number']), pick(r, ['email'])].filter(Boolean).join(' · ') || 'No contact info')}</p>
+      ${pick(r, ['reason','notes','summary']) ? `<p class="m">${esc(pick(r, ['reason','notes','summary']))}</p>` : ''}</div>`, 'No leads yet. They show up here after calls.');
+  },
+
+  async calls() {
+    const c = await rows('calls', 'started_at');
+    $('view').innerHTML = list('Calls', c, r => `<div class="card"><div class="top"><span class="t">${esc(pick(r, ['caller_name','from_number','caller_number','phone']) || 'Unknown caller')}</span>${isUrgent(r) ? '<span class="tag urgent">Urgent</span>' : ''}</div>
+      <div class="m">${esc(biz(r))} · ${esc(when(pick(r, ['started_at','created_at'])))}</div>
+      ${pick(r, ['summary']) ? `<p>${esc(pick(r, ['summary']))}</p>` : '<p class="m">No summary.</p>'}
+      ${pick(r, ['recording_url']) ? `<div class="row"><a style="color:var(--teal)" href="${esc(r.recording_url)}" target="_blank" rel="noopener">Listen to recording</a></div>` : ''}</div>`, 'No calls yet.');
+  },
+
+  async clients() {
+    const b = await rows('businesses');
+    const tag = s => s === 'live' ? 'ok' : s === 'paused' ? 'warn' : s === 'cancelled' ? 'urgent' : '';
+    $('view').innerHTML = list('Clients', b, r => `<div class="card"><div class="top"><span class="t">${esc(pick(r, ['name','business_name']) || 'Unnamed')}</span><span class="tag ${tag(r.status)}">${esc((r.status || 'unknown').replace('_',' '))}</span></div>
+      <div class="m">${esc(pick(r, ['plan','plan_name']) || 'No plan')}${pick(r, ['trade','industry','business_type']) ? ' · ' + esc(pick(r, ['trade','industry','business_type'])) : ''}</div></div>`, 'No clients yet. Your first one goes here.');
+  },
+
+  async approvals() {
+    const o = (await rows('outbox')).filter(x => x.status === 'draft');
+    $('view').innerHTML = list('Approvals', o, r => `<div class="card"><div class="top"><span class="t">${esc(pick(r, ['subject','channel','type']) || 'Message')}</span><span class="tag">${esc(pick(r, ['channel','type']) || '')}</span></div>
+      <div class="m">To ${esc(pick(r, ['to','recipient','to_address','to_number']) || 'unknown')} · ${esc(biz(r))}</div>
+      <p>${esc(pick(r, ['body','message','content']))}</p>
+      <div class="row"><button type="button" data-ok="${esc(r.id)}">Approve</button><button class="bad" type="button" data-no="${esc(r.id)}">Reject</button></div></div>`, 'Nothing waiting for your OK.');
+    const act = async (b, status) => { b.disabled = true; const { error } = await sb.from('outbox').update({status}).eq('id', b.dataset.ok || b.dataset.no); if (error) { b.disabled = false; b.textContent = 'Failed: ' + error.message; } else go('approvals'); };
+    $('view').querySelectorAll('[data-ok]').forEach(b => b.addEventListener('click', () => act(b, 'approved')));
+    $('view').querySelectorAll('[data-no]').forEach(b => b.addEventListener('click', () => act(b, 'cancelled')));
+  },
+
+  async money() {
+    const [inv, pay] = await Promise.all([rows('invoices'), rows('payments')]);
+    const today = new Date(); today.setHours(0,0,0,0);
+    const late = inv.filter(i => !/paid|void|cancel/i.test(i.status || '') && i.due_date && new Date(i.due_date + 'T00:00') < today);
+    const amt = r => pick(r, ['amount','total','amount_cad','total_cad']);
+    $('view').innerHTML = `<h1>Money</h1>
+      <h2>Running late (${late.length})</h2>${late.length ? late.map(r => `<div class="card"><div class="top"><span class="t">${esc(biz(r))}</span><span class="tag urgent">Late</span></div><div class="m">Due ${esc(r.due_date)} · ${esc(money(amt(r)))}</div></div>`).join('') : '<div class="empty">Nobody is late.</div>'}
+      <h2>Invoices</h2>${inv.length ? inv.map(r => `<div class="card"><div class="top"><span class="t">${esc(biz(r))}</span><span class="tag">${esc(r.status || '')}</span></div><div class="m">${esc(money(amt(r)))}${r.due_date ? ' · due ' + esc(r.due_date) : ''}</div></div>`).join('') : '<div class="empty">No invoices yet.</div>'}
+      <h2>Payments</h2>${pay.length ? pay.map(r => `<div class="card"><div class="top"><span class="t">${esc(biz(r))}</span><span class="tag ok">${esc(money(amt(r)))}</span></div><div class="m">${esc(when(pick(r, ['paid_at','created_at'])))}${pick(r, ['method']) ? ' · ' + esc(r.method) : ''}</div></div>`).join('') : '<div class="empty">No payments yet.</div>'}`;
+  }
+};
+
+start();
+}
+</script>
+</body>
+</html>
