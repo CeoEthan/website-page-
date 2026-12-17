@@ -102,6 +102,7 @@ function start() {
 $('setupForm').addEventListener('submit', e => {
   e.preventDefault();
   const k = $('anonKey').value.trim();
+  if (/^re_/.test(k)) { $('setupMsg').textContent = "That's your Resend key, not Supabase. Use the Supabase anon key (starts with eyJ)."; return; }
   if (/service_role|sb_secret_/i.test(k) || (k.split('.').length === 3 && atob(k.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')).includes('service_role'))) {
     $('setupMsg').textContent = "That's a secret key. Don't use it here. Use the publishable / anon key.";
     return;
