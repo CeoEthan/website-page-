@@ -47,7 +47,7 @@ nav button.on{color:var(--teal);box-shadow:inset 0 3px 0 var(--teal)}
 
 <div id="setup" class="box hidden">
   <h1>New<span>Wave</span></h1>
-  <p>One-time setup on this device. Paste your Supabase <b>publishable (anon) key</b>. It's in Supabase under Project Settings → API Keys. Never paste the service_role or secret key here.</p>
+  <p>One-time setup on this device. Paste your Supabase <b>publishable key</b> (starts with sb_publishable_) or the legacy <b>anon</b> key (starts with eyJ). Find it in Supabase under Project Settings → API Keys. Never paste the service_role or secret key here.</p>
   <form id="setupForm">
     <label for="anonKey">Publishable key</label>
     <input id="anonKey" autocomplete="off" required>
@@ -76,7 +76,7 @@ nav button.on{color:var(--teal);box-shadow:inset 0 3px 0 var(--teal)}
   <nav id="tabs"></nav>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js"></script>
 <script>
 {
 const URL_ = 'https://trrptdphmnhgzvnwagfl.supabase.co';
@@ -102,7 +102,7 @@ function start() {
 $('setupForm').addEventListener('submit', e => {
   e.preventDefault();
   const k = $('anonKey').value.trim();
-  if (/^re_/.test(k)) { $('setupMsg').textContent = "That's your Resend key, not Supabase. Use the Supabase anon key (starts with eyJ)."; return; }
+  if (/^re_/.test(k)) { $('setupMsg').textContent = "That's your Resend key, not Supabase. Use the Supabase publishable key (sb_publishable_…) or anon key (eyJ…)."; return; }
   if (/service_role|sb_secret_/i.test(k) || (k.split('.').length === 3 && atob(k.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')).includes('service_role'))) {
     $('setupMsg').textContent = "That's a secret key. Don't use it here. Use the publishable / anon key.";
     return;
